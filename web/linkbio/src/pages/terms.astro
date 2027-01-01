@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+import { Container, Heading, Main, Stack, Text } from '@opalacorp/ametista/primitives';
+import { Link } from '@opalacorp/ametista';
+import { siteConfig } from '../config/site.config';
+---
+
+<BaseLayout
+  title={`Termos de Uso — ${siteConfig.identity.name}`}
+  description={`Termos de uso do hub digital oficial de ${siteConfig.identity.name}.`}
+>
+  <Main>
+    <Container className="mx-auto max-w-2xl px-4 py-10">
+      <Stack space={4}>
+        <Heading level={1}>Termos de Uso</Heading>
+        <Text>
+          Os links, horários e informações de endereço exibidos nesta página pertencem a {siteConfig.identity.name} e
+          podem ser atualizados sem aviso prévio.
+        </Text>
+        <Text>
+          Valores, disponibilidade e agendamentos são confirmados exclusivamente pelos canais oficiais de atendimento.
+        </Text>
+        <Link href="/">Voltar para o início</Link>
+      </Stack>
+    </Container>
+  </Main>
+</BaseLayout>

@@ -4,20 +4,20 @@ Digital product trilogy built for commercial hospitality to convert OTA-dependen
 
 ## Product Trilogy
 
-| Product | Routes / Service | Purpose |
-| :--- | :--- | :--- |
-| **Product 1 — Link-in-Bio** | `/bio` | Mobile-first hub for social and local search traffic with 24h reception status, 1-tap WhatsApp booking, maps route, corporate quote link, and review shortcut. |
-| **Product 2 — Direct Booking Portal** | `/`, `/corporativo`, `/avaliar`, `/privacidade` | Direct booking landing page with Double/Triple room showcase and Pre-Reservation Simulator (`/`), B2B team & van parking quote intake (`/corporativo`), post-checkout review triage (`/avaliar`: 4–5★ to Google Reviews, 1–3★ to private management feedback), and LGPD notice (`/privacidade`). |
-| **Product 3 — Hotel Management System** | `/admin` + `api/` | Token-protected staff dashboard (`Recepção & Reservas`, `Cotações B2B`, `Governança & Folio`, `Reputação`) powered by a Clean Architecture TypeScript API (`rooms`, `reservations`, `corporate-quotes`, `reviews`) and a Phase 2 PostgreSQL schema. |
+| Product | Folder / Service | Stack | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Product 1 — Link-in-Bio** | `web/linkbio/` | Astro + Tailwind v4 + `@opalacorp/ametista` | Mobile-first hub (`/` and `/quartos`) built from `archetype-niche-linkbio-astro` with 24h status, 1-tap WhatsApp booking, maps route, and SEO JSON-LD. |
+| **Product 2 — Direct Booking Landing Page** | `web/landing/` | Astro + React Islands + `@opalacorp/ametista` | Static-first SEO landing page (`/`, `/corporativo`, `/avaliar`, `/privacidade`) with Pre-Reservation Simulator, B2B van/crew quotes, and post-checkout review triage. |
+| **Product 3 — Hotel Management System** | `web/sistema/` + `api/` | Next.js 15 + TypeScript + `@opalacorp/ametista` | Token-protected staff dashboard (`/admin`: Front Desk, Room CRUD, B2B Pipeline, Housekeeping & Folio, Reviews) backed by Clean Architecture `api/` (`/api/v1/*`) and PostgreSQL schema. |
 
 ## Architecture & Tech Stack
 
-- **Frontend (`web/`)**: Next.js 15 (`^15.3.0`, App Router), React 19, TypeScript, Tailwind CSS v4, Zod, and `@opalacorp/ametista` (`file:../../ametista`). Follows an MVVM page structure (`page.tsx` -> `use-*-page.hook.tsx` -> `*.view.tsx`) with strict Ametista-only enforcement (zero raw `<div>` elements, zero `index.tsx` barrels).
-- **Backend (`api/`)**: Clean Architecture TypeScript modules (`rooms`, `reservations`, `corporate-quotes`, `reviews`) with Zod boundary validation, explicit DTO mappers, and a pure HTTP router (`api/src/router.ts`).
-  - **Embedded Next.js bridge**: `web/src/app/api/v1/[...segments]/route.ts` and `web/src/app/api/health/route.ts` call `dispatchApiRequest` directly so all 3 products deploy together on Next.js.
+- **Link-in-Bio (`web/linkbio/`)**: Astro static site adapted from `archetype-niche-linkbio-astro` with Zod-validated `site.config.ts` and `@opalacorp/ametista`.
+- **Landing Page (`web/landing/`)**: Astro static site with `@astrojs/react` islands (`HomeIsland`, `CorporativoIsland`, `AvaliarIsland`, `PrivacidadeIsland`) strictly built with `@opalacorp/ametista` (zero raw `<div>` elements).
+- **Full System (`web/sistema/` + `api/`)**: Next.js 15 App Router (`/admin` + `/api/v1/[...segments]/route.ts`) bridging Clean Architecture TypeScript modules (`rooms`, `reservations`, `corporate-quotes`, `reviews`) via `api/src/router.ts`.
   - **Standalone HTTP server**: `api/src/server.ts` wraps the same `dispatchApiRequest` router on `PORT` (default `3001`).
   - **API contract**: documented in [spec/api-contract.md](spec/api-contract.md).
-- **Database (`docker-compose.yml`)**: PostgreSQL 16 (`postgres:16-alpine`) with the Phase 2 LGPD-minimized schema at `api/src/shared/infra/db/schema.sql`. MVP runtime uses in-memory repositories in `api/` (`web/src/lib/server/hotel-api-singleton.ts`) until PostgreSQL persistence is enabled.
+- **Database (`docker-compose.yml`)**: PostgreSQL 16 (`postgres:16-alpine`) with the Phase 2 LGPD-minimized schema at `api/src/shared/infra/db/schema.sql`.
 - **Testing & Quality**: Vitest (`unit`, `component`, `integration`, `contract`), `axe-core` accessibility checks, Playwright E2E (`Desktop Chrome` + `Pixel 5` mobile), and `fulgur` policy checks (`check-ametista`, `check-secrets`).
 
 ## Prerequisites

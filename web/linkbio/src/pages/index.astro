@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+import { HubCard } from '../components/hub-card/hub-card.component';
+import { siteConfig } from '../config/site.config';
+import { getOpenStatus } from '../lib/hours';
+
+const openStatus = getOpenStatus(siteConfig.hours, siteConfig.identity.timezone);
+---
+
+<BaseLayout>
+  <HubCard config={siteConfig} openStatus={openStatus} />
+  <script
+    is:inline
+    define:vars={{ hours: siteConfig.hours, timezone: siteConfig.identity.timezone }}
+  >
+    (() => {
+      const badge = document.querySelector('[data-open-status]');
+      const labelEl = document.querySelector('[data-open-status-label]');
+      if (!badge || !labelEl) return;
+
+      const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      const toMinutes = (hhmm) => {
+        const [h = 0, m = 0] = hhmm.split(':').map(Number);
+        return h * 60 + m;
+      };
+
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: timezone,
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }).formatToParts(new Date());
+
+      const weekday = parts.find((p) => p.type === 'weekday')?.value ?? 'Mon';
+      const hour = Number(parts.find((p) => p.type === 'hour')?.value ?? '0');
+      const minute = Number(parts.find((p) => p.type === 'minute')?.value ?? '0');
+      const currentDay = dayMap[weekday] ?? 1;
+      const currentMinutes = (hour === 24 ? 0 : hour) * 60 + minute;
+
+      let nextLabel = 'Fechado no momento';
+      let isOpen = false;
+      for (const entry of hours) {
+        if (!entry.days.includes(currentDay)) continue;
+        if (currentMinutes >= toMinutes(entry.opens) && currentMinutes < toMinutes(entry.closes)) {
+          isOpen = true;
+          nextLabel = `Aberto agora · fecha às ${entry.closes}`;
+          break;
+        }
+      }
+
+      labelEl.textContent = nextLabel;
+      badge.classList.toggle('bg-am-success-surface', isOpen);
+      badge.classList.toggle('text-am-success', isOpen);
+      badge.classList.toggle('bg-am-surface-muted', !isOpen);
+      badge.classList.toggle('text-am-foreground', !isOpen);
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,41 @@
+{
+  "name": "hotel-gold-park-landing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Hotel Gold Park — Produto 2: Astro Direct-Booking Landing Page with @opalacorp/ametista.",
+  "scripts": {
+    "dev": "astro dev --port 4322",
+    "start": "astro preview --port 4322",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "typecheck": "astro check",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.4.0",
+    "@opalacorp/ametista": "file:../../../ametista",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "lucide-react": "^1.84.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "axe-core": "^4.10.3",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

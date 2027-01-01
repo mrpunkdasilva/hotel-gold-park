@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "@opalacorp/ametista/styles.css";
+
+.hub-canvas {
+  background-color: var(--am-color-surface-muted);
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% -12%, color-mix(in srgb, var(--am-color-primary) 26%, transparent), transparent 65%),
+    radial-gradient(circle at 12% 35%, color-mix(in srgb, var(--am-color-secondary) 70%, transparent), transparent 42%),
+    radial-gradient(circle at 92% 85%, color-mix(in srgb, var(--am-color-primary) 16%, transparent), transparent 48%),
+    radial-gradient(color-mix(in srgb, var(--am-color-border) 85%, transparent) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    22px 22px;
+  background-attachment: fixed;
+}
+
+.hub-surface {
+  background-color: color-mix(in srgb, var(--am-color-surface) 92%, transparent);
+  backdrop-filter: blur(12px);
+}

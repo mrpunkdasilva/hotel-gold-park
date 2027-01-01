@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import { HOTEL_INFO } from '@/lib/hotel-data';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Hotel Gold Park | Hotel em Franco da Rocha SP — Reserva Direta',
+  description = 'Hotel Gold Park em Franco da Rocha, SP. Quartos Duplos e Triplos com café da manhã incluso, recepção 24h e estacionamento gratuito para carros e vans.',
+} = Astro.props;
+
+const hotelJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Hotel',
+  name: HOTEL_INFO.name,
+  legalName: HOTEL_INFO.legalName,
+  telephone: '+55-11-98147-3600',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Av. Itararé, 26 – Parque Paulista / Vila Bela',
+    addressLocality: 'Franco da Rocha',
+    addressRegion: 'SP',
+    postalCode: HOTEL_INFO.cep,
+    addressCountry: 'BR',
+  },
+  amenityFeature: [
+    { '@type': 'LocationFeatureSpecification', name: 'Café da manhã incluso', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Recepção 24 horas', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Estacionamento gratuito para vans', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Wi-Fi gratuito', value: true },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(hotelJsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

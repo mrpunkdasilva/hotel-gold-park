@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+import { SubpageCatalog } from '../components/subpage-catalog/subpage-catalog.component';
+import { siteConfig, type SubpageConfig } from '../config/site.config';
+
+export function getStaticPaths() {
+  return siteConfig.subpages.map((page) => ({
+    params: { section: page.slug },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: SubpageConfig;
+}
+
+const { page } = Astro.props;
+const breadcrumbs = [
+  { name: 'Início', path: '/' },
+  { name: page.title, path: `/${page.slug}/` },
+];
+---
+
+<BaseLayout
+  title={`${page.title} — ${siteConfig.identity.name}`}
+  description={page.subtitle ?? siteConfig.seo.description}
+  breadcrumbs={breadcrumbs}
+>
+  <SubpageCatalog config={siteConfig} page={page} />
+</BaseLayout>

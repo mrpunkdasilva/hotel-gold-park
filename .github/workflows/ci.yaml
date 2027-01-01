@@ -37,9 +37,11 @@ jobs:
         run: |
           if command -v fulgur >/dev/null 2>&1; then
             fulgur check secrets .
-            if [ -d "web" ]; then
-              fulgur check ametista web
-            fi
+            for dir in web/linkbio web/landing web/sistema; do
+              if [ -d "$dir" ]; then
+                fulgur check ametista "$dir"
+              fi
+            done
           else
             echo "fulgur not installed on runner; running fallback secret & Ametista checks."
             SECRET_HITS=$(git grep -nE '(AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|sk-[0-9A-Za-z]{20,}|ghp_[0-9A-Za-z]{36}|apify_api_[0-9A-Za-z]{20,})' -- ':!.github/workflows/ci.yaml' || true)
@@ -65,20 +67,22 @@ jobs:
           fi
 
   web:
-    name: Web (Lint, Test & Build)
+    name: Web Solutions (linkbio, landing, sistema)
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        front: [web/linkbio, web/landing, web/sistema]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check if web/package.json exists
+      - name: Check if ${{ matrix.front }}/package.json exists
         id: check
         run: |
-          if [ -f "web/package.json" ]; then
+          if [ -f "${{ matrix.front }}/package.json" ]; then
             echo "present=true" >> "$GITHUB_OUTPUT"
           else
             echo "present=false" >> "$GITHUB_OUTPUT"
-            echo "No web/package.json yet; skipping web CI."
           fi
 
       - name: Setup Node.js
@@ -87,37 +91,37 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "npm"
-          cache-dependency-path: web/package-lock.json
+          cache-dependency-path: ${{ matrix.front }}/package-lock.json
 
       - name: Install dependencies
         if: steps.check.outputs.present == 'true'
-        working-directory: web
+        working-directory: ${{ matrix.front }}
         run: npm ci
 
       - name: Lint
         if: steps.check.outputs.present == 'true'
-        working-directory: web
+        working-directory: ${{ matrix.front }}
         run: npm run lint --if-present
 
       - name: Typecheck
         if: steps.check.outputs.present == 'true'
-        working-directory: web
+        working-directory: ${{ matrix.front }}
         run: npm run typecheck --if-present
 
       - name: Test (Unit, Component, Integration)
         if: steps.check.outputs.present == 'true'
-        working-directory: web
-        run: npm test --if-present
+        working-directory: ${{ matrix.front }}
+        run: ASTRO_TELEMETRY_DISABLED=1 npm test --if-present
 
       - name: Accessibility Tests (axe-core)
         if: steps.check.outputs.present == 'true'
-        working-directory: web
+        working-directory: ${{ matrix.front }}
         run: npm run test:a11y --if-present
 
       - name: Build
         if: steps.check.outputs.present == 'true'
-        working-directory: web
-        run: npm run build --if-present
+        working-directory: ${{ matrix.front }}
+        run: ASTRO_TELEMETRY_DISABLED=1 npm run build --if-present
 
   api:
     name: API (Lint, Test & Build)

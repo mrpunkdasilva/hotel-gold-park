@@ -1,0 +1,87 @@
+---
+import '../styles/global.css';
+import { siteConfig } from '../config/site.config';
+import {
+  buildBreadcrumbJsonLd,
+  buildLocalBusinessJsonLd,
+  type BreadcrumbItem,
+} from '../lib/seo';
+
+interface Props {
+  title?: string;
+  description?: string;
+  breadcrumbs?: readonly BreadcrumbItem[];
+}
+
+const {
+  title = siteConfig.seo.title,
+  description = siteConfig.seo.description,
+  breadcrumbs,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, siteConfig.seo.domain).toString();
+const jsonLd = buildLocalBusinessJsonLd(siteConfig);
+const breadcrumbJsonLd =
+  breadcrumbs && breadcrumbs.length > 0
+    ? buildBreadcrumbJsonLd(siteConfig.seo.domain, breadcrumbs)
+    : null;
+const robots = siteConfig.seo.indexable ? 'index, follow' : 'noindex, nofollow';
+const faviconPath = siteConfig.seo.faviconPath ?? '/favicon.svg';
+const ogImageUrl = siteConfig.seo.ogImage
+  ? new URL(siteConfig.seo.ogImage, siteConfig.seo.domain).toString()
+  : null;
+const ogImageAlt = siteConfig.seo.ogImageAlt ?? title;
+---
+
+<!doctype html>
+<html lang="pt-BR" data-skin={siteConfig.theme.skin} data-density={siteConfig.theme.density}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="icon" type="image/svg+xml" href={faviconPath} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={siteConfig.identity.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    {ogImageUrl && <meta property="og:image:alt" content={ogImageAlt} />}
+
+    <meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {
+      breadcrumbJsonLd && (
+        <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
+      )
+    }
+  </head>
+  <body class="hub-canvas min-h-screen text-am-foreground antialiased">
+    <slot />
+    {
+      siteConfig.tracking.enabled && siteConfig.tracking.endpoint && (
+        <script is:inline define:vars={{ endpoint: siteConfig.tracking.endpoint }}>
+          document.addEventListener('click', (event) => {
+            const target = event.target?.closest?.('[data-track-link]');
+            if (!target) return;
+            const linkId = target.getAttribute('data-track-link');
+            if (!linkId) return;
+            navigator.sendBeacon(
+              endpoint,
+              JSON.stringify({ linkId, ts: new Date().toISOString() })
+            );
+          });
+        </script>
+      )
+    }
+  </body>
+</html>

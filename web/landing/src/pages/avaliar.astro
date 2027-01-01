@@ -1,0 +1,11 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro';
+import { AvaliarIsland } from '@/features/avaliar/avaliar.island';
+---
+
+<BaseLayout
+  title="Avaliar Estadia | Hotel Gold Park"
+  description="Conte como foi sua estadia no Hotel Gold Park em Franco da Rocha - SP."
+>
+  <AvaliarIsland client:load />
+</BaseLayout>

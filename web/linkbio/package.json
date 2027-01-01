@@ -1,0 +1,37 @@
+{
+  "name": "hotel-gold-park-linkbio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Hotel Gold Park — Produto 1: Link-in-Bio built with Astro, Tailwind CSS v4, and @opalacorp/ametista.",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "start": "astro preview --port 4321",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "typecheck": "astro check",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.4.0",
+    "@opalacorp/ametista": "file:../../../ametista",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="opala-gem" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="55%" stop-color="#6d28d9" />
+      <stop offset="100%" stop-color="#4c1d95" />
+    </linearGradient>
+    <linearGradient id="opala-shine" x1="18" y1="12" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#opala-gem)" />
+  <polygon points="32,12 49,26 42,50 22,50 15,26" fill="url(#opala-shine)" />
+  <polygon points="32,16 45,27 39.5,46 24.5,46 19,27" stroke="#f5f3ff" stroke-width="2.5" stroke-linejoin="round" fill="none" />
+  <circle cx="32" cy="31" r="4.5" fill="#f5f3ff" />
+</svg>

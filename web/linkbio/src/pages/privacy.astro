@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+import { Container, Heading, Main, Stack, Text } from '@opalacorp/ametista/primitives';
+import { Link } from '@opalacorp/ametista';
+import { siteConfig } from '../config/site.config';
+---
+
+<BaseLayout
+  title={`Privacidade — ${siteConfig.identity.name}`}
+  description={`Política de privacidade e tratamento de dados de ${siteConfig.identity.name}.`}
+>
+  <Main>
+    <Container className="mx-auto max-w-2xl px-4 py-10">
+      <Stack space={4}>
+        <Heading level={1}>Política de Privacidade (LGPD)</Heading>
+        <Text>
+          Esta página estática apresenta exclusivamente informações públicas de contato e localização de{' '}
+          {siteConfig.identity.name}. Não coletamos nem armazenamos dados pessoais sensíveis em servidor próprio.
+        </Text>
+        <Text>
+          Ao clicar em links externos (como WhatsApp, Instagram ou Google Maps), você será redirecionado para
+          serviços de terceiros, sujeitos às suas próprias políticas de privacidade.
+        </Text>
+        <Text>
+          Para dúvidas sobre tratamento de dados, entre em contato pelo e-mail{' '}
+          {siteConfig.contact.email ?? 'informado nos canais oficiais'}.
+        </Text>
+        <Link href="/">Voltar para o início</Link>
+      </Stack>
+    </Container>
+  </Main>
+</BaseLayout>
