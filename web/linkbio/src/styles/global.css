@@ -1,13 +1,33 @@
 @import "tailwindcss";
 @import "@opalacorp/ametista/styles.css";
 
+:root {
+  --am-color-background: #fbf9f5;
+  --am-color-surface: #ffffff;
+  --am-color-surface-muted: #f4efe6;
+  --am-color-surface-selected: #f7efe2;
+  --am-color-surface-selected-fg: #22252a;
+  --am-color-surface-selected-border: #b89b78;
+  --am-color-foreground: #22252a;
+  --am-color-muted: #5f636b;
+  --am-color-border: #e5ddd0;
+  --am-color-primary: #c8102e;
+  --am-color-primary-hover: #a80d26;
+  --am-color-primary-active: #8e0a20;
+  --am-color-primary-fg: #ffffff;
+  --am-color-secondary: #f3ece1;
+  --am-color-secondary-hover: #e8dcc9;
+  --am-color-secondary-fg: #7a6242;
+  --am-color-focus: #b89b78;
+}
+
 .hub-canvas {
-  background-color: var(--am-color-surface-muted);
+  background-color: var(--am-color-background);
   background-image:
-    radial-gradient(ellipse 90% 55% at 50% -12%, color-mix(in srgb, var(--am-color-primary) 26%, transparent), transparent 65%),
-    radial-gradient(circle at 12% 35%, color-mix(in srgb, var(--am-color-secondary) 70%, transparent), transparent 42%),
-    radial-gradient(circle at 92% 85%, color-mix(in srgb, var(--am-color-primary) 16%, transparent), transparent 48%),
-    radial-gradient(color-mix(in srgb, var(--am-color-border) 85%, transparent) 1px, transparent 1px);
+    radial-gradient(ellipse 85% 50% at 50% -10%, color-mix(in srgb, #b89b78 24%, transparent), transparent 65%),
+    radial-gradient(circle at 12% 38%, color-mix(in srgb, var(--am-color-secondary) 80%, transparent), transparent 44%),
+    radial-gradient(circle at 90% 85%, color-mix(in srgb, var(--am-color-primary) 7%, transparent), transparent 48%),
+    radial-gradient(color-mix(in srgb, var(--am-color-border) 75%, transparent) 1px, transparent 1px);
   background-size:
     100% 100%,
     100% 100%,
@@ -17,6 +37,6 @@
 }
 
 .hub-surface {
-  background-color: color-mix(in srgb, var(--am-color-surface) 92%, transparent);
+  background-color: color-mix(in srgb, var(--am-color-surface) 95%, transparent);
   backdrop-filter: blur(12px);
 }

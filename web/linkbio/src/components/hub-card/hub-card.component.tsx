@@ -81,15 +81,24 @@ export function HubCard({ config, openStatus }: HubCardProps) {
             <Card variant="elevated" shape="lg" className="hub-surface border-am-border/80">
               <CardContent className="px-6 py-7">
                 <Stack space={4} align="center" className="text-center">
-                  <Box className="rounded-am-full p-1 ring-2 ring-am-primary/25 shadow-am-sm">
-                    <Avatar
-                      src={config.identity.avatarUrl}
-                      alt={config.identity.name}
-                      initials={config.identity.avatarFallback}
-                      size="lg"
-                      className="size-16 text-lg bg-am-primary text-am-primary-fg"
-                    />
-                  </Box>
+                  {config.identity.avatarUrl ? (
+                    <Box className="rounded-am-lg bg-[#25282D] p-2.5 ring-2 ring-[#B89B78]/65 shadow-am-sm">
+                      <img
+                        src={config.identity.avatarUrl}
+                        alt={config.identity.name}
+                        className="size-20 object-contain"
+                      />
+                    </Box>
+                  ) : (
+                    <Box className="rounded-am-full p-1 ring-2 ring-am-primary/25 shadow-am-sm">
+                      <Avatar
+                        alt={config.identity.name}
+                        initials={config.identity.avatarFallback}
+                        size="lg"
+                        className="size-16 text-lg bg-am-primary text-am-primary-fg"
+                      />
+                    </Box>
+                  )}
 
                   <Stack space={2} align="center">
                     <Badge

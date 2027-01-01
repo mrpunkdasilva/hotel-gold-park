@@ -6,7 +6,6 @@ import {
   Box,
   Footer,
   Header,
-  Img,
   Inline,
   Link,
   Nav,
@@ -56,7 +55,7 @@ export function HotelShell({ children, hideAnnouncement = false }: HotelShellPro
             variant="inherit"
             className="inline-flex items-center gap-2.5 font-bold tracking-tight"
           >
-            <Img
+            <img
               src="/images/logo-gold-park.png"
               alt={HOTEL_INFO.name}
               className="size-9 shrink-0 rounded-am-sm object-cover"
@@ -101,7 +100,7 @@ export function HotelShell({ children, hideAnnouncement = false }: HotelShellPro
         variant="muted"
         brand={
           <Inline space={2} align="center">
-            <Img
+            <img
               src="/images/logo-gold-park.png"
               alt={HOTEL_INFO.name}
               className="size-8 shrink-0 rounded-am-sm object-cover"

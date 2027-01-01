@@ -1,1 +1,21 @@
 @import "@opalacorp/ametista/styles.css";
+
+:root {
+  --am-color-background: #fbf9f5;
+  --am-color-surface: #ffffff;
+  --am-color-surface-muted: #f4efe6;
+  --am-color-surface-selected: #f7efe2;
+  --am-color-surface-selected-fg: #22252a;
+  --am-color-surface-selected-border: #b89b78;
+  --am-color-foreground: #22252a;
+  --am-color-muted: #5f636b;
+  --am-color-border: #e5ddd0;
+  --am-color-primary: #c8102e;
+  --am-color-primary-hover: #a80d26;
+  --am-color-primary-active: #8e0a20;
+  --am-color-primary-fg: #ffffff;
+  --am-color-secondary: #f3ece1;
+  --am-color-secondary-hover: #e8dcc9;
+  --am-color-secondary-fg: #7a6242;
+  --am-color-focus: #b89b78;
+}
