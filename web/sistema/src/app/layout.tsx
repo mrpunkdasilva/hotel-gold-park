@@ -8,6 +8,10 @@ export const metadata: Metadata = {
   title: 'Hotel Gold Park | Hotel em Franco da Rocha SP — Reserva Direta',
   description:
     'Hotel Gold Park em Franco da Rocha, SP. Quartos Duplos e Triplos com café da manhã incluso, recepção 24h e estacionamento gratuito para carros e vans. Reserve direto pelo WhatsApp.',
+  icons: {
+    icon: '/images/logo-gold-park.png',
+    apple: '/images/logo-gold-park.png',
+  },
   openGraph: {
     title: 'Hotel Gold Park | Hotel em Franco da Rocha SP',
     description:

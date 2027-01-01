@@ -140,6 +140,7 @@ export const siteConfig: SiteConfig = siteConfigSchema.parse({
   identity: {
     name: 'Hotel Gold Park',
     tagline: 'Hospedagem Comercial & Familiar · Recepção 24h em Franco da Rocha',
+    avatarUrl: '/images/logo-gold-park.png',
     avatarFallback: 'GP',
     city: 'Franco da Rocha',
     state: 'SP',
@@ -258,7 +259,7 @@ export const siteConfig: SiteConfig = siteConfigSchema.parse({
     title: 'Hotel Gold Park — Links Oficiais e Reserva Direta',
     description:
       'Link-in-Bio oficial do Hotel Gold Park em Franco da Rocha, SP. Reserva direta no WhatsApp, quartos Duplo/Triplo, cotação para equipes e rota.',
-    faviconPath: '/favicon.svg',
+    faviconPath: '/images/logo-gold-park.png',
     schemaType: 'Hotel',
     indexable: true,
   },

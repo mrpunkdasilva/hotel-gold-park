@@ -6,12 +6,13 @@ import {
   Box,
   Footer,
   Header,
+  Img,
   Inline,
   Link,
   Nav,
   Span,
 } from '@opalacorp/ametista'
-import { Building2, MessageCircle } from 'lucide-react'
+import { MessageCircle } from 'lucide-react'
 import { HOTEL_INFO } from '@/lib/hotel-data'
 
 export interface HotelShellProps {
@@ -53,9 +54,13 @@ export function HotelShell({ children, hideAnnouncement = false }: HotelShellPro
             href="/"
             underline="none"
             variant="inherit"
-            className="inline-flex items-center gap-2 font-bold tracking-tight"
+            className="inline-flex items-center gap-2.5 font-bold tracking-tight"
           >
-            <Building2 aria-hidden="true" className="size-5 text-am-primary" />
+            <Img
+              src="/images/logo-gold-park.png"
+              alt={HOTEL_INFO.name}
+              className="size-9 shrink-0 rounded-am-sm object-cover"
+            />
             <Span className="text-base sm:text-lg">{HOTEL_INFO.name}</Span>
           </Link>
         }
@@ -95,7 +100,14 @@ export function HotelShell({ children, hideAnnouncement = false }: HotelShellPro
       <Footer
         variant="muted"
         brand={
-          <Span className="text-base font-bold text-am-foreground">{HOTEL_INFO.name}</Span>
+          <Inline space={2} align="center">
+            <Img
+              src="/images/logo-gold-park.png"
+              alt={HOTEL_INFO.name}
+              className="size-8 shrink-0 rounded-am-sm object-cover"
+            />
+            <Span className="text-base font-bold text-am-foreground">{HOTEL_INFO.name}</Span>
+          </Inline>
         }
         description={`${HOTEL_INFO.address} • CEP ${HOTEL_INFO.cep} • Recepção 24h • Fixo: ${HOTEL_INFO.phoneDisplay}`}
         columns={[
