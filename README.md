@@ -1,12 +1,12 @@
-# Hotel Gold Park
+# Hospitality Direct-Booking & Operations Suite
 
-Digital product trilogy for **Gold Park Hotel Ltda. - ME** (CNPJ `42.896.201/0001-69`, `Av. Itararé, 26 – Parque Paulista / Vila Bela, Franco da Rocha - SP`), built to convert OTA-dependent bookings into direct WhatsApp reservations (`+55 11 98147-3600`), streamline B2B van/crew quotes, protect Google Reviews reputation, and support front desk operations.
+Digital product trilogy built for commercial hospitality to convert OTA-dependent bookings into direct WhatsApp reservations, streamline B2B van/crew quotes, protect online review reputation via post-checkout triage, and support front desk operations.
 
 ## Product Trilogy
 
 | Product | Routes / Service | Purpose |
 | :--- | :--- | :--- |
-| **Product 1 — Link-in-Bio** | `/bio` | Mobile-first hub for Instagram (`@hotelgoldpark`) and local search with 24h reception status, 1-tap WhatsApp booking, Google Maps route, corporate quote link, and review shortcut. |
+| **Product 1 — Link-in-Bio** | `/bio` | Mobile-first hub for social and local search traffic with 24h reception status, 1-tap WhatsApp booking, maps route, corporate quote link, and review shortcut. |
 | **Product 2 — Direct Booking Portal** | `/`, `/corporativo`, `/avaliar`, `/privacidade` | Direct booking landing page with Double/Triple room showcase and Pre-Reservation Simulator (`/`), B2B team & van parking quote intake (`/corporativo`), post-checkout review triage (`/avaliar`: 4–5★ to Google Reviews, 1–3★ to private management feedback), and LGPD notice (`/privacidade`). |
 | **Product 3 — Hotel Management System** | `/admin` + `api/` | Token-protected staff dashboard (`Recepção & Reservas`, `Cotações B2B`, `Governança & Folio`, `Reputação`) powered by a Clean Architecture TypeScript API (`rooms`, `reservations`, `corporate-quotes`, `reviews`) and a Phase 2 PostgreSQL schema. |
 

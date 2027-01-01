@@ -77,3 +77,4 @@ Quick commands (run inside `projects/hotel-gold-park/`):
 6. **Secrets & LGPD hygiene**: never commit `.env`, `.env.local`, API keys, tokens, or credentials. Never collect CPF, RG, or credit card numbers in public MVP flows.
 7. **Named agents (Fantasy / Sci-Fi)**: always assign and document a character name from a fantasy or sci-fi book in `spec/scrum/squads.md` whenever hiring or instantiating a new squad agent.
 8. **Graphify-first codebase queries**: when `graphify-out/graph.json` exists, query it first (`/graphify query "..."`) for architecture and file relationship questions. Keep `graphify-out/` ignored in `.gitignore` unless explicitly versioned for the client.
+9. **System-only `README.md`**: never put client legal names, CNPJ, addresses, or phone numbers in `README.md` — keep `README.md` strictly as a technical explanation of the system and its products.
