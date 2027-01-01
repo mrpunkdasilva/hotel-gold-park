@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE terms SYSTEM "https://resources.jetbrains.com/writerside/1.0/glossary.dtd">
+<terms>
+    <term name="Ametista">
+        Official Opala Consultoria UI design system (@opalacorp/ametista), mandatory for all web/ projects.
+    </term>
+    <term name="DoR">
+        Definition of Ready: mandatory gate before a user story (US-XX) enters a Sprint.
+    </term>
+    <term name="DoD">
+        Definition of Done: mandatory quality, testing, accessibility, LGPD, and documentation gate before closing a story.
+    </term>
+    <term name="MVVM">
+        Model-View-ViewModel frontend pattern used in web/ with thin controllers, hooks, discriminated unions, and pure views.
+    </term>
+    <term name="LGPD">
+        Lei Geral de Protecao de Dados: Brazilian data privacy law enforced through data minimization and explicit DTO allowlists.
+    </term>
+</terms>

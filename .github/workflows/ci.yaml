@@ -1,0 +1,170 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "22"
+
+jobs:
+  checks:
+    name: Repo & Policy Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Block committed .env files
+        run: |
+          ENV_FILES=$(git ls-files | grep -E '(^|/)\.env($|\.)' | grep -vE '\.env\.example$' || true)
+          if [ -n "$ENV_FILES" ]; then
+            echo "Error: committed .env file(s) detected:"
+            echo "$ENV_FILES"
+            exit 1
+          fi
+
+      - name: Run Fulgur or fallback policy gates (secrets & Ametista)
+        run: |
+          if command -v fulgur >/dev/null 2>&1; then
+            fulgur check secrets .
+            if [ -d "web" ]; then
+              fulgur check ametista web
+            fi
+          else
+            echo "fulgur not installed on runner; running fallback secret & Ametista checks."
+            SECRET_HITS=$(git grep -nE '(AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|sk-[0-9A-Za-z]{20,}|ghp_[0-9A-Za-z]{36}|apify_api_[0-9A-Za-z]{20,})' -- ':!.github/workflows/ci.yaml' || true)
+            if [ -n "$SECRET_HITS" ]; then
+              echo "Error: potential hardcoded secret(s) detected:"
+              echo "$SECRET_HITS"
+              exit 1
+            fi
+            if [ -d "web/src" ]; then
+              RAW_DIVS=$(grep -rnE '<div(\s|>)' web/src || true)
+              if [ -n "$RAW_DIVS" ]; then
+                echo "Error: raw <div> detected in web/src (Ametista-only policy):"
+                echo "$RAW_DIVS"
+                exit 1
+              fi
+              INDEX_TSX=$(find web/src -name 'index.tsx' || true)
+              if [ -n "$INDEX_TSX" ]; then
+                echo "Error: index.tsx barrel/entry file detected in web/src:"
+                echo "$INDEX_TSX"
+                exit 1
+              fi
+            fi
+          fi
+
+  web:
+    name: Web (Lint, Test & Build)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check if web/package.json exists
+        id: check
+        run: |
+          if [ -f "web/package.json" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "No web/package.json yet; skipping web CI."
+          fi
+
+      - name: Setup Node.js
+        if: steps.check.outputs.present == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install dependencies
+        if: steps.check.outputs.present == 'true'
+        working-directory: web
+        run: npm ci
+
+      - name: Lint
+        if: steps.check.outputs.present == 'true'
+        working-directory: web
+        run: npm run lint --if-present
+
+      - name: Typecheck
+        if: steps.check.outputs.present == 'true'
+        working-directory: web
+        run: npm run typecheck --if-present
+
+      - name: Test (Unit, Component, Integration)
+        if: steps.check.outputs.present == 'true'
+        working-directory: web
+        run: npm test --if-present
+
+      - name: Accessibility Tests (axe-core)
+        if: steps.check.outputs.present == 'true'
+        working-directory: web
+        run: npm run test:a11y --if-present
+
+      - name: Build
+        if: steps.check.outputs.present == 'true'
+        working-directory: web
+        run: npm run build --if-present
+
+  api:
+    name: API (Lint, Test & Build)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check if api/package.json exists
+        id: check
+        run: |
+          if [ -f "api/package.json" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "No api/package.json yet; skipping api CI."
+          fi
+
+      - name: Setup Node.js
+        if: steps.check.outputs.present == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "npm"
+          cache-dependency-path: api/package-lock.json
+
+      - name: Install dependencies
+        if: steps.check.outputs.present == 'true'
+        working-directory: api
+        run: npm ci
+
+      - name: Lint
+        if: steps.check.outputs.present == 'true'
+        working-directory: api
+        run: npm run lint --if-present
+
+      - name: Typecheck
+        if: steps.check.outputs.present == 'true'
+        working-directory: api
+        run: npm run typecheck --if-present
+
+      - name: Test
+        if: steps.check.outputs.present == 'true'
+        working-directory: api
+        run: npm test --if-present
+
+      - name: Build
+        if: steps.check.outputs.present == 'true'
+        working-directory: api
+        run: npm run build --if-present

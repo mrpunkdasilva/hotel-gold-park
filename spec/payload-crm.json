@@ -1,0 +1,57 @@
+{
+  "nome": "Hotel Gold Park",
+  "endereco": "Av. Itararé, 26 - Parque Paulista / Vila Bela, Franco da Rocha - SP, 07842-000",
+  "telefone": "+55 11 98147-3600",
+  "site": "https://hotelgoldpark.com.br/",
+  "email": "",
+  "avaliacao": 3.9,
+  "categoria": "hotelaria",
+  "fonte": "curadoria-4p",
+  "status": "novo",
+  "tags": [
+    "prioridade-p3",
+    "nurture",
+    "curadoria-2027-01",
+    "r27-w01-franco-da-rocha-hotelaria"
+  ],
+  "valorEstimado": 2500,
+  "score": 40,
+  "grade": "C",
+  "scoreBreakdown": {
+    "industryMatch": 10,
+    "companySize": 10,
+    "roleFit": 5,
+    "seniority": 0,
+    "dealSize": 5,
+    "hasWebsite": 5,
+    "hasPhone": 5
+  },
+  "notas": [
+    {
+      "texto": "Curadoria 4P concluída (2027-01-01). Veredito NURTURE (Matriz 2/6 -> P3). Já possui site (hotelgoldpark.com.br), nota Google ~3.9 e Booking ~6.5/10. Oportunidade: portal de reserva direta (redução de comissão OTA), cotação B2B/equipes e fluxo pós-check-out para avaliações. Nota: score do CRM não ordena fila (ADR 003).",
+      "criadoEm": "2027-01-01T14:00:00.000Z",
+      "autor": "curadoria-4p-lead"
+    }
+  ],
+  "followUps": [
+    {
+      "titulo": "WA D0 — primeira abordagem para +55 11 98147-3600 (confirmar acesso ao decisor Josiel)",
+      "data": "2027-01-02",
+      "status": "pendente",
+      "criadoEm": "2027-01-01T14:00:00.000Z"
+    }
+  ],
+  "camposCustomizados": {
+    "cnpj": "42.896.201/0001-69",
+    "telefoneFixo": "+55 11 4443-7020",
+    "razaoSocial": "Gold Park Hotel Ltda. - ME",
+    "prioridade": "P3",
+    "veredito": "NURTURE",
+    "produtoRecomendado": "Portal de Reserva Direta + Cotação Corporativa WhatsApp + Fluxo Pós-Check-out",
+    "ticketFaixa": "R$ 1.500–3.500",
+    "decisor": "Josiel Silva Medeiros (sócio principal; atuação operacional a confirmar)",
+    "confiancaGeral": "média",
+    "fontes": "Serasa Experian; Adv Dinâmico; IBGE Censo 2022; Booking.com; Kayak; AllSãoPauloHotels; Google",
+    "spec": "projects/hotel-gold-park/spec/4p-software.md"
+  }
+}
