@@ -20,7 +20,9 @@ import {
   Input,
   Link,
   Main,
+  NumberInput,
   Region,
+  Select,
   Stack,
   Tabs,
   Text,
@@ -64,6 +66,62 @@ export function AdminView({ viewModel }: AdminViewProps) {
               void viewModel.handleRoomStatusChange(roomId, blocked ? 'MAINTENANCE' : 'AVAILABLE')
             }}
           />
+
+          <Card variant="outlined" className="p-5">
+            <Stack space={4}>
+              <Heading level={2} className="text-lg font-bold text-am-foreground">
+                Cadastrar Novo Quarto
+              </Heading>
+              <Form
+                onSubmit={(e) => {
+                  void viewModel.handleCreateRoom(e)
+                }}
+                spacing="md"
+              >
+                <Grid columns={{ mobile: 1, tablet: 2, desktop: 4 }} space={4}>
+                  <Input
+                    label="Número / Código"
+                    placeholder="Ex.: 203"
+                    required
+                    value={viewModel.newRoomCode}
+                    onChange={(e) => viewModel.setNewRoomCode(e.target.value)}
+                  />
+                  <Input
+                    label="Nome da Unidade"
+                    placeholder="Ex.: Quarto Duplo Superior"
+                    required
+                    value={viewModel.newRoomName}
+                    onChange={(e) => viewModel.setNewRoomName(e.target.value)}
+                  />
+                  <Select
+                    label="Categoria"
+                    value={viewModel.newRoomCategory}
+                    onValueChange={(value) => {
+                      if (value === 'DOUBLE' || value === 'TRIPLE') {
+                        viewModel.setNewRoomCategory(value)
+                      }
+                    }}
+                    options={[
+                      { label: 'Duplo (até 2 hósp.)', value: 'DOUBLE' },
+                      { label: 'Triplo (até 3 hósp.)', value: 'TRIPLE' },
+                    ]}
+                  />
+                  <NumberInput
+                    label="Tarifa Base (R$)"
+                    min={50}
+                    max={2000}
+                    value={viewModel.newRoomRate}
+                    onChange={(val) => viewModel.setNewRoomRate(val ?? 220)}
+                  />
+                </Grid>
+                <Inline>
+                  <Button type="submit" size="sm" variant="primary">
+                    Adicionar Quarto
+                  </Button>
+                </Inline>
+              </Form>
+            </Stack>
+          </Card>
 
           <Stack space={4}>
             <Heading level={2} className="text-xl font-bold text-am-foreground">

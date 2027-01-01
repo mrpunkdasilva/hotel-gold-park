@@ -11,14 +11,14 @@
 
 | ID | Story | Product | Squad | Tier | Priority | Value (1–5) | Effort (1–5) | Ametista (`web/`) | Content Hook | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `US-01` | Link-in-Bio (`/bio`) for Instagram & WhatsApp traffic | Product 1 (Link-in-Bio) | Squad 2 | `MVP-Cash` | P1 | 5 | 1 | Verified (composable) | Yes | Ready |
-| `US-02` | Direct Booking Landing Page (`/`) with rooms, amenities & local SEO | Product 2 (Landing Page) | Squad 2 | `MVP-Cash` | P1 | 5 | 3 | Verified (with `MapEmbed` gap) | Yes | Ready |
-| `US-03` | Direct Pre-Reservation Simulator (`/`) with WhatsApp handoff (`+55 11 98147-3600`) | Product 2 (Landing Page) | Squad 2 | `MVP-Cash` | P1 | 5 | 2 | Verified (composable) | Yes | Ready |
-| `US-04` | Corporate & Group Quote Module (`/corporativo`) for teams, vans & NF-e | Product 2 (Landing Page) | Squad 2 | `MVP-Cash` | P1 | 5 | 2 | Verified (composable) | Yes | Ready |
-| `US-05` | Post-Check-Out Review Triage (`/avaliar`) separating Google 4–5★ vs. private feedback | Product 2 (Landing Page) | Squad 2 + 3 | `MVP-Cash` | P1 | 4 | 2 | Verified (composable) | Yes | Ready |
-| `US-06` | Backend REST API (`api/`) & Database Schema for leads, quotes, reviews & rooms | Product 3 (Sistema Completo) | Squad 3 | `Upsell-P2` | P2 | 4 | 4 | N/A | No | Draft |
-| `US-07` | Hotel Admin & Front Desk Panel (`/admin`) using Ametista Hospitality domain | Product 3 (Sistema Completo) | Squad 3 | `Upsell-P2` | P2 | 4 | 4 | Verified (`hospitality` sections) | No | Draft |
-| `US-08` | Quality, LGPD Compliance, A11y, E2E & Vercel CI/CD Release Gate | All Products | Squad 4 | `MVP-Cash` | P1 | 5 | 2 | Verified (`make pr-check`) | No | Ready |
+| `US-01` | Link-in-Bio (`/bio`) for Instagram & WhatsApp traffic | Product 1 (Link-in-Bio) | Squad 2 | `MVP-Cash` | P1 | 5 | 1 | Verified (composable) | Yes | Done |
+| `US-02` | Direct Booking Landing Page (`/`) with rooms, amenities & local SEO | Product 2 (Landing Page) | Squad 2 | `MVP-Cash` | P1 | 5 | 3 | Verified (with `MapEmbed` gap) | Yes | Done |
+| `US-03` | Direct Pre-Reservation Simulator (`/`) with WhatsApp handoff (`+55 11 98147-3600`) | Product 2 (Landing Page) | Squad 2 | `MVP-Cash` | P1 | 5 | 2 | Verified (composable) | Yes | Done |
+| `US-04` | Corporate & Group Quote Module (`/corporativo`) for teams, vans & NF-e | Product 2 (Landing Page) | Squad 2 | `MVP-Cash` | P1 | 5 | 2 | Verified (composable) | Yes | Done |
+| `US-05` | Post-Check-Out Review Triage (`/avaliar`) separating Google 4–5★ vs. private feedback | Product 2 (Landing Page) | Squad 2 + 3 | `MVP-Cash` | P1 | 4 | 2 | Verified (composable) | Yes | Done |
+| `US-06` | Backend REST API (`api/`) & Database Schema for leads, quotes, reviews & rooms | Product 3 (Sistema Completo) | Squad 3 | `Upsell-P2` | P2 | 4 | 4 | N/A | No | Done (MVP + Schema) |
+| `US-07` | Hotel Admin & Front Desk Panel (`/admin`) using Ametista Hospitality domain | Product 3 (Sistema Completo) | Squad 3 | `Upsell-P2` | P2 | 4 | 4 | Verified (`hospitality` sections) | No | Done |
+| `US-08` | Quality, LGPD Compliance, A11y, E2E & Vercel CI/CD Release Gate | All Products | Squad 4 | `MVP-Cash` | P1 | 5 | 2 | Verified (`make pr-check`) | No | Done |
 
 ---
 

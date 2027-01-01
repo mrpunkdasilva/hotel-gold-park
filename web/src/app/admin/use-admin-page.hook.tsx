@@ -79,6 +79,10 @@ export interface AdminViewModel {
   actionFeedback: string | null
   activeTab: string
   rooms: ApiRoomDto[]
+  newRoomCode: string
+  newRoomName: string
+  newRoomCategory: 'DOUBLE' | 'TRIPLE'
+  newRoomRate: number
   frontDeskRooms: HotelRoom[]
   movements: FrontDeskMovement[]
   housekeepingRooms: HousekeepingRoom[]
@@ -91,6 +95,11 @@ export interface AdminViewModel {
   handleLogout: () => void
   refreshAll: () => Promise<void>
   handleRoomStatusChange: (roomId: string, status: ApiRoomDto['status']) => Promise<void>
+  setNewRoomCode: (value: string) => void
+  setNewRoomName: (value: string) => void
+  setNewRoomCategory: (value: 'DOUBLE' | 'TRIPLE') => void
+  setNewRoomRate: (value: number) => void
+  handleCreateRoom: (event: FormEvent<HTMLFormElement>) => Promise<void>
   handleReservationStatus: (
     reservationId: string,
     status: ApiReservationDto['status'],
@@ -174,6 +183,10 @@ export function useAdminPage(): AdminViewModel {
   const [activeTab, setActiveTab] = useState('front-desk')
 
   const [rooms, setRooms] = useState<ApiRoomDto[]>([])
+  const [newRoomCode, setNewRoomCode] = useState('')
+  const [newRoomName, setNewRoomName] = useState('')
+  const [newRoomCategory, setNewRoomCategory] = useState<'DOUBLE' | 'TRIPLE'>('DOUBLE')
+  const [newRoomRate, setNewRoomRate] = useState(230)
   const [reservations, setReservations] = useState<ApiReservationDto[]>([])
   const [quotes, setQuotes] = useState<ApiCorporateQuoteDto[]>([])
   const [reviews, setReviews] = useState<ApiReviewDto[]>([])
@@ -252,6 +265,37 @@ export function useAdminPage(): AdminViewModel {
     if (res.ok) {
       setActionFeedback(`Quarto atualizado para ${status}.`)
       await fetchDashboardData(activeToken)
+    }
+  }
+
+  const handleCreateRoom = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (!activeToken) return
+    if (!newRoomCode.trim() || !newRoomName.trim()) {
+      setActionFeedback('Informe código e nome do quarto para cadastrar.')
+      return
+    }
+    const res = await fetch('/api/v1/rooms', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-admin-token': activeToken,
+      },
+      body: JSON.stringify({
+        code: newRoomCode.trim(),
+        name: newRoomName.trim(),
+        category: newRoomCategory,
+        baseRateBrl: newRoomRate,
+      }),
+    })
+    if (res.ok) {
+      setActionFeedback(`Quarto ${newRoomCode.trim()} cadastrado com sucesso.`)
+      setNewRoomCode('')
+      setNewRoomName('')
+      await fetchDashboardData(activeToken)
+    } else {
+      const err = (await res.json()) as { error?: { message?: string } }
+      setActionFeedback(err.error?.message ?? 'Erro ao cadastrar quarto.')
     }
   }
 
@@ -377,6 +421,10 @@ export function useAdminPage(): AdminViewModel {
     actionFeedback,
     activeTab,
     rooms,
+    newRoomCode,
+    newRoomName,
+    newRoomCategory,
+    newRoomRate,
     frontDeskRooms,
     movements,
     housekeepingRooms,
@@ -389,6 +437,11 @@ export function useAdminPage(): AdminViewModel {
     handleLogout,
     refreshAll,
     handleRoomStatusChange,
+    setNewRoomCode,
+    setNewRoomName,
+    setNewRoomCategory,
+    setNewRoomRate,
+    handleCreateRoom,
     handleReservationStatus,
     handleQuoteStatus,
     handleResolveReview,

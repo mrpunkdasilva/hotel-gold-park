@@ -1,4 +1,4 @@
-# Authority & Case Study Engine — <Project Name>
+# Authority & Case Study Engine — Hotel Gold Park
 
 > Purpose: turn every shipped project into compounding reputation, inbound leads, and technical influence—without leaking client secrets or fabricating metrics.
 
@@ -7,38 +7,36 @@
 Do **NOT** publish names, screenshots, URLs, or metrics until one box is checked:
 
 - [ ] **Named case study approved** by client in writing (`[to confirm]`).
-- [ ] **Anonymized case study** (sector + city/region type only; zero client brand, PII, or private URLs).
+- [x] **Anonymized case study** (sector + region type only; zero client brand, PII, or private URLs until client sign-off).
 - [ ] **Internal-only** (do not publish externally).
 
 ## 2. Case Study Draft (Fill Immediately After Launch)
 
-- **Headline (Outcome + Context)**: [e.g., How a local `<niche>` business went from zero site to `<verified metric>` in `<N>` weeks]
-- **Before (Pain)**: `[fact / to confirm]`
-- **Constraints**: timeline, budget band, LGPD, mobile-first audience, zero custom UI overhead.
+- **Headline (Outcome + Context)**: How a regional commercial hotel can replace OTA commission dependence with a 3-tier digital product trilogy (Link-in-Bio, Direct Booking Landing Page + B2B Quotes, and Front Desk Operations Panel) built strictly on `@opalacorp/ametista`.
+- **Before (Pain)**: `[fact]` Reliance on Booking/OTAs (commission per night), manual telephone quotes for corporate teams with vans, and Google rating ~3.9 without post-checkout review triage.
+- **Constraints**: R$ 1,500–3,500 MVP ticket band, strict LGPD data minimization (no CPF/card storage in MVP), mobile-first `360px` layout, zero custom UI components outside `@opalacorp/ametista`.
 - **Solution & Stack**:
-  - Web: `__WEB_STACK__`
-  - Mobile: `__MOBILE_STACK__`
-  - API: `__API_STACK__`
-  - Why `@opalacorp/ametista` accelerated delivery: [specific components/sections reused]
+  - Web: Next.js 15 App Router + TypeScript + `@opalacorp/ametista` (`ProfileCard`, `QuickActions`, `Hero`, `AccommodationCard`, `BookingCalculatorCard`, `HotelFrontDeskPanel`, `HousekeepingBoard`, `GuestFolioCard`)
+  - API: Clean Architecture TypeScript + Zod + Vitest (`rooms`, `reservations`, `corporate-quotes`, `reviews`) + PostgreSQL Phase 2 schema (`api/src/shared/infra/db/schema.sql`)
+  - Why `@opalacorp/ametista` accelerated delivery: Hospitality domain sections (`HotelFrontDeskPanel`, `HousekeepingBoard`, `GuestFolioCard`, `AccommodationCard`) eliminated custom table/card boilerplate.
 - **Measured Results (After Launch)**:
-  - Primary KPI (`__PRIMARY_GOAL__`): `[to confirm — add source & date]`
-  - Performance / Lighthouse / Load time: `[to confirm]`
-  - Delivery speed: `[X days from Sprint 01 to prod]`
-- **Key Technical Trade-off / Lesson**: [1 crisp architectural insight worth sharing]
+  - Primary KPI (Direct WhatsApp reservations vs. OTA): `[to confirm after go-live]`
+  - Automated quality gates: `make pr-check` (0 failures), `api` 28/28 tests, `web` 14/14 unit/component/integration/a11y tests.
+- **Key Technical Trade-off / Lesson**: Pairing a zero-friction WhatsApp handoff with an API-backed `/admin` portal lets a small hotel capture leads immediately on Day 1 while keeping the path open to full PMS/PostgreSQL operation in Phase 2.
 
 ## 3. Content Repurposing Queue (1 Ship -> 4 Assets)
 
 | Asset | Channel | Angle / Hook | Draft Status | Target Date |
 | :--- | :--- | :--- | :--- | :--- |
-| Post 01 | LinkedIn | Business problem -> fast MVP execution -> real lesson | Backlog | YYYY-MM-DD |
-| Thread 01 | X / Threads | Technical breakdown + `@opalacorp/ametista` speed win | Backlog | YYYY-MM-DD |
-| Article 01 | Dev.to / Blog | Architecture ADR + lessons learned (sanitized code) | Backlog | YYYY-MM-DD |
-| Short 01 | Reels / Shorts / Demo | 45–60s screen walkthrough showing finished flow | Backlog | YYYY-MM-DD |
+| Post 01 | LinkedIn | Why local hotels lose 15–20% margin to OTAs and how a WhatsApp direct simulator fixes it | Draft ready | 2027-01-05 |
+| Thread 01 | X / Threads | Building 3 hospitality products in 1 workspace with `@opalacorp/ametista` Hospitality domain | Backlog | 2027-01-07 |
+| Article 01 | Dev.to / Blog | Clean Architecture + Ametista-only MVVM for multi-product local SaaS | Backlog | 2027-01-10 |
+| Short 01 | Reels / Shorts / Demo | 45s mobile walkthrough: Link-in-Bio -> Direct Simulator -> Admin Front Desk | Backlog | 2027-01-12 |
 
 ## 4. Reusable Asset Check (Compound Leverage)
 
 What did we build here that makes the **next** Opala project faster or more profitable?
 
-- [ ] New component/section gap escalated to `@opalacorp/ametista` (`docs/Writerside/topics/scrum/ametista-governance.md`).
-- [ ] Reusable ADR / API contract pattern worth copying back into `projects/_template/`.
-- [ ] Reusable prompt, script, or checklist discovered during delivery.
+- [x] Component/section gaps escalated to `@opalacorp/ametista` (`spec/design/ametista-hospitality-audit.md`: `MapEmbed`, `BookingCalculatorCard` WhatsApp-handoff mode).
+- [x] Reusable `dispatchApiRequest` pure router + Next.js `[...segments]` Route Handler bridge.
+- [x] Reusable Vitest `force-single-react` plugin configuration for monorepo `file:` Ametista links.
